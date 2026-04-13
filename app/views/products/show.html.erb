@@ -1,0 +1,35 @@
+<!-- app/views/products/show.html.erb -->
+<h1>商品詳細</h1>
+
+<p>
+  <strong>書籍名:</strong>
+  <%= @product.book_name %>
+</p>
+
+<p>
+  <strong>著作者名:</strong>
+  <%= @product.author_name %>
+</p>
+
+<p>
+  <strong>発行日:</strong>
+  <%= @product.issue_date %>
+</p>
+
+<p>
+  <strong>価格:</strong>
+  <%= @product.price %> 円
+</p>
+
+<p>
+  <strong>販売状況:</strong>
+  <%= @product.status %>
+</p>
+
+<%= form_with scope: :line_item, url: line_items_path do |form| %>
+      <%= form.hidden_field :book_id, value: @product.id %>
+      <%= label_tag :quantity, '数量' %>
+      <%= form.number_field :quantity, value: 1, min: 1 %>
+      <%= form.submit 'カートに追加' %>
+<% end %>
+    

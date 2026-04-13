@@ -1,0 +1,47 @@
+<%= form_with(model: book) do |form| %>
+  <% if book.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(book.errors.count, "error") %> prohibited this book from being saved:</h2>
+
+      <ul>
+        <% book.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :book_name, style: "display: block" %>
+    <%= form.text_field :book_name %>
+  </div>
+
+  <div>
+    <%= form.label :author_name, style: "display: block" %>
+    <%= form.text_field :author_name %>
+  </div>
+
+  <div>
+    <%= form.label :issue_date, style: "display: block" %>
+    <%= form.date_field :issue_date %>
+  </div>
+
+  <div>
+    <%= form.label :product_display, style: "display: block" %>
+    <%= form.text_field :product_display %>
+  </div>
+
+  <div>
+    <%= form.label :price, style: "display: block" %>
+    <%= form.number_field :price %>
+  </div>
+
+  <div>
+    <%= form.label :status, style: "display: block" %>
+    <%= form.number_field :status %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

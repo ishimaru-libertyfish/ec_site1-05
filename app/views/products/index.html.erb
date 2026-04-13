@@ -1,0 +1,31 @@
+<!-- app/views/products/index.html.erb -->
+
+<p id="notice"><%= notice %></p>
+
+<h1>商品一覧</h1>
+<hr>
+
+<table>
+  <thead>
+    <tr>
+      <th>書籍名</th>
+      <th>著作者名</th>
+      <th>発行日</th>
+      <th>価格</th> 
+      <th>販売状況</th> 
+      
+    </tr>
+  </thead>
+  <tbody>
+    <% @products.each do |product| %>
+      <tr>
+        <td> <%= product.book_name %> </td>
+        <td> <%= product.author_name %> </td>
+        <td> <%= product.issue_date %> </td>
+        <td> <%= product.price %> 円 </td>
+        <td> <%= product.status %> </td>
+        <td> <%= link_to '詳細', product_path(product) %> </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
